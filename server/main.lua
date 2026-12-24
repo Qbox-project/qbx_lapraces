@@ -280,11 +280,8 @@ RegisterNetEvent('qb-lapraces:server:JoinRace', function(RaceData)
     end
 end)
 
-RegisterNetEvent('qb-lapraces:server:LeaveRace', function()
-    local src = source
-    local Player = exports.qbx_core:GetPlayer(src)
-    if not Player then return end
-
+local function LeaveRace(Player)
+    local src = Player.PlayerData.source
     local RaceId = GetCurrentRace(Player.PlayerData.citizenid)
     if not RaceId or not Races[RaceId] then return end
 
@@ -353,6 +350,18 @@ RegisterNetEvent('qb-lapraces:server:LeaveRace', function()
         TriggerClientEvent('qb-lapraces:client:LeaveRace', src, Races[RaceId])
     end
     TriggerClientEvent('qb-phone:client:UpdateLapraces', -1)
+end
+
+---@param Player table
+local function LeaveUnfinishedRace(Player)
+    local RaceId = GetCurrentRace(Player.PlayerData.citizenid)
+    if not RaceId or Races[RaceId].Racers[Player.PlayerData.citizenid].ResultRecorded then return end
+    LeaveRace(Player)
+end
+
+RegisterNetEvent('qb-lapraces:server:LeaveRace', function()
+    local Player = exports.qbx_core:GetPlayer(source)
+    if Player then LeaveRace(Player) end
 end)
 
 RegisterNetEvent('qb-lapraces:server:SetupRace', function(RaceId, Laps)
@@ -686,6 +695,13 @@ end)
 
 AddEventHandler('playerDropped', function()
     RaceEditors[source] = nil
+end)
+
+AddEventHandler('QBCore:Server:PlayerDropped', LeaveUnfinishedRace)
+
+AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
+    local Player = exports.qbx_core:GetPlayer(src)
+    if Player then LeaveUnfinishedRace(Player) end
 end)
 
 -- Threads
