@@ -14,7 +14,7 @@
         "playerfinished": "%s terminó: %sº",
         "gobackorkick": "Vuelve al inicio o serás expulsado de la carrera: %ss",
         "namealreadyused": "Ya existe una carrera con ese nombre.",
-        "notauthorized": "No estás autorizado para %{to}.",
+        "notauthorized": "No estás autorizado para %s.",
         "raceended": "Eras el único en la carrera; la carrera ha terminado",
         "alreadyrunning": "La carrera ya está en curso",
         "notexist": "Esta carrera no existe :(",

@@ -649,7 +649,7 @@ RegisterNetEvent('qb-lapraces:client:WaitingDistanceCheck', function()
                 if dist > 115.0 then
                     if ToFarCountdown ~= 0 then
                         ToFarCountdown -= 1
-                        exports.qbx_core:Notify(locale('error.gobackorkick', {seconds = ToFarCountdown}), 'error', 500)
+                        exports.qbx_core:Notify(locale('error.gobackorkick', ToFarCountdown), 'error', 500)
                     else
                         TriggerServerEvent('qb-lapraces:server:LeaveRace')
                         ToFarCountdown = 10

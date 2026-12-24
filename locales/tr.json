@@ -14,7 +14,7 @@
     "playerfinished": "%s tamamladı: %sth",
     "gobackorkick": "Başlangıca geri dön, yoksa yarıştan atılacaksın: %ss",
     "namealreadyused": "Bu isimde zaten bir yarış var.",
-    "notauthorized": "%{to} yetkisine sahip değilsin.",
+    "notauthorized": "%s yetkisine sahip değilsin.",
     "raceended": "Yarışta tek sen vardın, yarış sona erdi",
     "alreadyrunning": "Yarış zaten başladı",
     "notexist": "Bu yarış mevcut değil :(",
