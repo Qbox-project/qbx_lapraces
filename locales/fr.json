@@ -41,7 +41,8 @@
         "DNF": "DNF",
         "unknown": "Inconnu",
         "dothis": "faire ça",
-        "createraces": " créer une course"
+        "createraces": " créer une course",
+        "position": "Position : %s / %s"
     },
     "phonenotif": {
         "wonWR": "Vous avez établi le Record du monde de %s avec un temps de: %s!",

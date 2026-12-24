@@ -162,3 +162,13 @@ body {
     color: white;
     text-shadow: 1px 1px 0px #000000;
 }
+
+#race-position {
+    position: absolute;
+    left: 2vh;
+    top: 20vh;
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--main-font-size);
+    color: white;
+    text-shadow: 1px 1px 0px #000000;
+}

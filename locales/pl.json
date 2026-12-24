@@ -41,7 +41,8 @@
         "DNF": "DNF (Nie ukończył)",
         "unknown": "Nieznany",
         "dothis": "wykonania tej czynności",
-        "createraces": "tworzenia wyścigów"
+        "createraces": "tworzenia wyścigów",
+        "position": "Pozycja: %s / %s"
     },
     "phonenotif": {
         "wonWR": "Pobito rekord świata %s z czasem: %s!",

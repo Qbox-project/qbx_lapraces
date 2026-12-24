@@ -41,7 +41,8 @@
       "DNF": "DNF",
       "unknown": "Neznámý",
       "dothis": "udělat to",
-      "createraces": " vytvářet závody"
+      "createraces": " vytvářet závody",
+      "position": "Pozice: %s / %s"
     },
     "phonenotif": {
       "wonWR": "Vyhrál(a) jsi WR z %s odpojeno s časem: %s!",

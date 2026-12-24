@@ -41,7 +41,8 @@
     "DNF": "DNF",
     "unknown": "Bilinmeyen",
     "dothis": "bunu yap",
-    "createraces": " yarış oluştur"
+    "createraces": " yarış oluştur",
+    "position": "Sıralama: %s / %s"
   },
   "phonenotif": {
     "wonWR": "%s'nin bağlantısı kesildi, rekorunu %s sürede kırdın!",

@@ -41,7 +41,8 @@
         "DNF": "DNF",
         "unknown": "Desconhecido",
         "dothis": "faça isso",
-        "createraces": " criar corridas"
+        "createraces": " criar corridas",
+        "position": "Posição: %s / %s"
     },
     "phonenotif": {
         "wonWR": "Você conquistou o WR de %s desconectado com o tempo de: %s!",

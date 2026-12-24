@@ -41,7 +41,8 @@
         "DNF": "DNF",
         "unknown": "Unknown",
         "dothis": "do this",
-        "createraces": " create races"
+        "createraces": " create races",
+        "position": "Position: %s / %s"
     },
     "phonenotif": {
         "wonWR": "You have won the WR from %s disconnected with a time of: %s!",
