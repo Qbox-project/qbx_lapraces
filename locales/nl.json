@@ -14,7 +14,7 @@
         "playerfinished": "%safgewerkt:%sdo",
         "gobackorkick": "Ga terug naar de start, anders word je uit de race gezet:%ss",
         "namealreadyused": "Er bestaat al een race met deze naam.",
-        "notauthorized": "U bent niet geautoriseerd voor %{to}.",
+        "notauthorized": "U bent niet geautoriseerd voor %s.",
         "raceended": "Jij was de enige in de race, de race was afgelopen",
         "alreadyrunning": "De race is al bezig",
         "notexist": "Deze race bestaat niet :(",

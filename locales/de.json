@@ -14,7 +14,7 @@
         "playerfinished": "%s hat das Rennen beendet: %ster Platz",
         "gobackorkick": "Geh zurück zum Start oder du wirst aus dem Rennen geworfen: %ss",
         "namealreadyused": "Es gibt bereits ein Rennen mit diesem Namen.",
-        "notauthorized": "Du bist nicht autorisiert für %{to}.",
+        "notauthorized": "Du bist nicht autorisiert für %s.",
         "raceended": "Du warst der einzige im Rennen, das Rennen wurde beendet",
         "alreadyrunning": "Das Rennen läuft bereits",
         "notexist": "Dieses Rennen existiert nicht :(",

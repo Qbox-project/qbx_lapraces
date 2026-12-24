@@ -14,7 +14,7 @@
         "playerfinished": "%s finished: %sth",
         "gobackorkick": "Go back to the start or you will be kicked from the race: %ss",
         "namealreadyused": "There is already a race with this name.",
-        "notauthorized": "You have not been authorized to %{to}.",
+        "notauthorized": "You have not been authorized to %s.",
         "raceended": "You were the only one in the race, the race had ended",
         "alreadyrunning": "The race is already running",
         "notexist": "This race does not exist :(",

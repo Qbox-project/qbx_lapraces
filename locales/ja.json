@@ -14,7 +14,7 @@
         "playerfinished": "%s が %s 位で完走しました",
         "gobackorkick": "スタートに戻らないとレースから除外されます：%s秒",
         "namealreadyused": "この名前のレースはすでに存在します。",
-        "notauthorized": "%{to} する権限がありません。",
+        "notauthorized": "%s する権限がありません。",
         "raceended": "あなただけがレースにいたため、レースは終了しました",
         "alreadyrunning": "レースはすでに進行中です",
         "notexist": "このレースは存在しません :(",

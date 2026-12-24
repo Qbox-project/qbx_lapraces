@@ -14,7 +14,7 @@
         "playerfinished": "%s ukończył wyścig na %s miejscu",
         "gobackorkick": "Wróć na start albo zostaniesz wyrzucony z wyścigu: %ss",
         "namealreadyused": "Wyścig o tej nazwie już istnieje.",
-        "notauthorized": "Nie masz uprawnień do %{to}.",
+        "notauthorized": "Nie masz uprawnień do %s.",
         "raceended": "Byłeś jedynym uczestnikiem, wyścig został zakończony",
         "alreadyrunning": "Wyścig już trwa",
         "notexist": "Ten wyścig nie istnieje :(",
