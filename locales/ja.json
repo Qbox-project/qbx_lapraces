@@ -41,7 +41,8 @@
         "DNF": "DNF",
         "unknown": "不明",
         "dothis": "これを行う",
-        "createraces": " レースを作成"
+        "createraces": " レースを作成",
+        "position": "順位：%s / %s"
     },
     "phonenotif": {
         "wonWR": "%s が切断され、タイム %s でWRを獲得しました！",

@@ -144,6 +144,37 @@ local function GenerateRaceId()
     return raceId
 end
 
+---@param racer table
+---@param other table
+---@return boolean
+local function IsAhead(racer, other)
+    if racer.Lap ~= other.Lap then return racer.Lap > other.Lap end
+    if racer.Checkpoint ~= other.Checkpoint then return racer.Checkpoint > other.Checkpoint end
+    return racer.CheckpointAt < other.CheckpointAt
+end
+
+---@param race table
+local function UpdatePositions(race)
+    if not race.Started then return end
+
+    local standings = {}
+    for _, racer in pairs(race.Racers) do
+        standings[#standings + 1] = racer
+    end
+    table.sort(standings, IsAhead)
+
+    for i = 1, #standings do
+        local racer = standings[i]
+        local previous = standings[i - 1]
+        local position = previous and not IsAhead(previous, racer) and previous.Position or i
+        if racer.Position ~= position or racer.TotalRacers ~= #standings then
+            racer.Position = position
+            racer.TotalRacers = #standings
+            TriggerClientEvent('qb-lapraces:client:UpdatePosition', racer.Source, position, #standings)
+        end
+    end
+end
+
 -- Events
 
 RegisterNetEvent('qb-lapraces:server:FinishPlayer', function(RaceId)
@@ -269,6 +300,7 @@ RegisterNetEvent('qb-lapraces:server:JoinRace', function(RaceData)
         Checkpoint = 1,
         Lap = 1,
         Finished = false,
+        Source = src,
     }
     AvailableRaces[AvailableKey].RaceData = Races[RaceId]
     TriggerClientEvent('qb-lapraces:client:JoinRace', src, Races[RaceId], AvailableRaces[AvailableKey].Laps)
@@ -354,6 +386,7 @@ local function LeaveRace(Player)
     else
         AvailableRaces[AvailableKey].RaceData = Races[RaceId]
         TriggerClientEvent('qb-lapraces:client:LeaveRace', src, Races[RaceId])
+        UpdatePositions(Races[RaceId])
     end
     TriggerClientEvent('qb-phone:client:UpdateLapraces', -1)
 end
@@ -509,8 +542,10 @@ RegisterNetEvent('qb-lapraces:server:UpdateRacerData', function(RaceId, Checkpoi
     racer.Checkpoint = Checkpoint
     racer.Lap = Lap
     racer.Finished = Finished
+    racer.CheckpointAt = now
     if Finished then racer.FinishedAt = now end
 
+    UpdatePositions(race)
     TriggerClientEvent('qb-lapraces:client:UpdateRaceRacerData', -1, RaceId, race)
 end)
 
@@ -543,6 +578,7 @@ RegisterNetEvent('qb-lapraces:server:StartRace', function(RaceId)
                     racer.Finished = false
                     racer.StartedAt = startsAt
                     racer.LapStartedAt = startsAt
+                    racer.CheckpointAt = startsAt
                     racer.BestLap = nil
                     racer.FinishedAt = nil
                     racer.ResultRecorded = nil
@@ -559,6 +595,7 @@ RegisterNetEvent('qb-lapraces:server:StartRace', function(RaceId)
                 race.Waiting = true
                 return
             end
+            UpdatePositions(race)
             TriggerClientEvent('qb-phone:client:UpdateLapraces', -1)
         else
             exports.qbx_core:Notify(src, locale('error.notcreator'), 'error')

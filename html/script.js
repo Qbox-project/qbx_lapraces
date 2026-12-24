@@ -88,5 +88,7 @@ function UpdateUI(type, data) {
             $(".editor").hide();
             $(".race").fadeOut(300);
         }
+    } else if (type == "position") {
+        $("#race-position").text(data.text);
     }
 }

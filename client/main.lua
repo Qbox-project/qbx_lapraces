@@ -399,6 +399,15 @@ local function RaceUI()
     end)
 end
 
+---@param text string
+local function ShowPosition(text)
+    SendNUIMessage({
+        action = "Update",
+        type = "position",
+        text = text,
+    })
+end
+
 local function SetupRace(sRaceData, Laps)
     RaceData.RaceId = sRaceData.RaceId
     CurrentRaceData = {
@@ -441,6 +450,7 @@ local function SetupRace(sRaceData, Laps)
         EndTextCommandSetBlipName(v.blip)
     end
 
+    ShowPosition('')
     RaceUI()
 end
 
@@ -552,6 +562,10 @@ RegisterNetEvent('qb-lapraces:client:UpdateRaceRacerData', function(RaceId, aRac
     if not CurrentRaceData.RaceId or CurrentRaceData.RaceId ~= RaceId then return end
 
     CurrentRaceData.Racers = aRaceData.Racers
+end)
+
+RegisterNetEvent('qb-lapraces:client:UpdatePosition', function(position, total)
+    ShowPosition(locale('general.position', position, total))
 end)
 
 RegisterNetEvent('qb-lapraces:client:JoinRace', function(Data, Laps)

@@ -41,7 +41,8 @@
         "DNF": "DNF",
         "unknown": "Onbekend",
         "dothis": "doe dit",
-        "createraces": "races maken"
+        "createraces": "races maken",
+        "position": "Positie: %s / %s"
     },
     "phonenotif": {
         "wonWR": "Je hebt de WR van%sgewonnen met een tijd van:%s!",
