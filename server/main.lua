@@ -293,8 +293,12 @@ local function LeaveRace(Player)
         TriggerClientEvent('qb-phone:client:RaceNotify', creatorsource, locale('phonenotif.LeaveRace',string.sub(Player.PlayerData.charinfo.firstname, 1, 1), Player.PlayerData.charinfo.lastname))
     end
     local AmountOfRacers = 0
-    for _ in pairs(Races[RaceId].Racers) do
+    local StillDriving = 0
+    for citizenId, racer in pairs(Races[RaceId].Racers) do
         AmountOfRacers += 1
+        if citizenId ~= Player.PlayerData.citizenid and not racer.ResultRecorded then
+            StillDriving += 1
+        end
     end
     if NotFinished[RaceId] then
         NotFinished[RaceId][#NotFinished[RaceId] + 1] = {
@@ -317,7 +321,7 @@ local function LeaveRace(Player)
         }
     end
     Races[RaceId].Racers[Player.PlayerData.citizenid] = nil
-    if AmountOfRacers - 1 == 0 then
+    if StillDriving == 0 then
         if NotFinished and table.type(NotFinished) ~= 'empty' and NotFinished[RaceId] and table.type(NotFinished[RaceId]) ~= 'empty' then
             for _, v in pairs(NotFinished[RaceId]) do
                 if LastRaces[RaceId] then
@@ -341,7 +345,9 @@ local function LeaveRace(Player)
         Races[RaceId].Started = false
         Races[RaceId].Waiting = false
         table.remove(AvailableRaces, AvailableKey)
-        exports.qbx_core:Notify(src, locale('error.raceended'), 'error')
+        if AmountOfRacers == 1 then
+            exports.qbx_core:Notify(src, locale('error.raceended'), 'error')
+        end
         TriggerClientEvent('qb-lapraces:client:LeaveRace', src, Races[RaceId])
         LastRaces[RaceId] = nil
         NotFinished[RaceId] = nil
