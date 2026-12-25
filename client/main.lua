@@ -171,6 +171,7 @@ local function DeleteCheckpoint()
             for id, data in pairs(CreatorData.Checkpoints) do
                 if id ~= RaceData.ClosestCheckpoint then
                     NewCheckpoints[#NewCheckpoints + 1] = data
+                    ShowNumberOnBlip(data.blip, #NewCheckpoints)
                 end
             end
             CreatorData.Checkpoints = NewCheckpoints
