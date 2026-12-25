@@ -680,10 +680,15 @@ lib.callback.register('qb-lapraces:server:GetTrackData', function(_, RaceId)
     local race = type(RaceId) == 'string' and Races[RaceId]
     if not race then return end
 
-    local result = MySQL.query.await('SELECT * FROM players WHERE citizenid = ?', {race.Creator})
+    local result = MySQL.query.await('SELECT charinfo FROM players WHERE citizenid = ?', {race.Creator})
     if result and result[1] then
-        result[1].charinfo = json.decode(result[1].charinfo)
-        return race, result[1]
+        local charinfo = json.decode(result[1].charinfo)
+        return race, {
+            charinfo = {
+                firstname = charinfo.firstname,
+                lastname = charinfo.lastname
+            }
+        }
     end
 
     return race, {
