@@ -179,7 +179,10 @@ local function SaveRace()
 
     CreatorData.RaceDistance = RaceDistance
 
-    TriggerServerEvent('qb-lapraces:server:SaveRace', CreatorData)
+    if not lib.callback.await('qb-lapraces:server:SaveRace', false, CreatorData) then
+        exports.qbx_core:Notify(locale('error.notsaved'), 'error')
+        return
+    end
 
     exports.qbx_core:Notify(locale('success.savedrace', CreatorData.RaceName), 'success')
 

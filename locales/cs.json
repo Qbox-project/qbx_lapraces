@@ -22,7 +22,8 @@
       "racenotopen": "Závod není otevřen: %s",
       "notcreator": "Nejsi tvůrcem závodu..",
       "notstarted": "Tento závod ještě nezačal.",
-      "nomoreraces": "Nelze vytvářet více závodů!"
+      "nomoreraces": "Nelze vytvářet více závodů!",
+      "notsaved": "Závod nebyl uložen. Může mít nejvýše 200 kontrolních bodů a jeho název musí být stále volný."
     },
     "success": {
       "savedrace": "Závod: %s uložen!",

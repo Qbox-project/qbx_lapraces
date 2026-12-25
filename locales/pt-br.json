@@ -22,7 +22,8 @@
         "racenotopen": "Corrida não está aberta: %s",
         "notcreator": "Você não é o criador da corrida..",
         "notstarted": "Esta corrida ainda não começou.",
-        "nomoreraces": "Não é possível criar mais corridas!"
+        "nomoreraces": "Não é possível criar mais corridas!",
+        "notsaved": "A corrida não foi salva. Ela pode ter no máximo 200 checkpoints e o nome ainda precisa estar livre."
     },
     "success": {
         "savedrace": "Corrida: %s foi salva!",

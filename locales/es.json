@@ -22,7 +22,8 @@
         "racenotopen": "La carrera no está abierta: %s",
         "notcreator": "No eres el creador de la carrera..",
         "notstarted": "Esta carrera aún no ha comenzado.",
-        "nomoreraces": "¡No se pueden crear más carreras!"
+        "nomoreraces": "¡No se pueden crear más carreras!",
+        "notsaved": "La carrera no se ha guardado. Puede tener como máximo 200 checkpoints y el nombre debe seguir libre."
     },
     "success": {
         "savedrace": "¡Carrera: %s guardada!",

@@ -22,7 +22,8 @@
         "racenotopen": "Rennen nicht geöffnet: %s",
         "notcreator": "Du bist nicht der Ersteller des Rennens.",
         "notstarted": "Dieses Rennen hat noch nicht begonnen.",
-        "nomoreraces": "Es können keine weiteren Rennen erstellt werden!"
+        "nomoreraces": "Es können keine weiteren Rennen erstellt werden!",
+        "notsaved": "Das Rennen wurde nicht gespeichert. Es darf höchstens 200 Checkpoints haben und der Name muss noch frei sein."
     },
     "success": {
         "savedrace": "Rennen: %s wurde gespeichert!",
