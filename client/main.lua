@@ -423,7 +423,9 @@ local function DoPilePfx()
 end
 
 local function GetMaxDistance(offsetCoords)
-    return #(offsetCoords.left - offsetCoords.right) > 20.0 and 12.5 or 7.5
+    -- tracks loaded from the database have plain tables instead of vectors
+    local left, right = offsetCoords.left, offsetCoords.right
+    return #(vec3(left.x, left.y, left.z) - vec3(right.x, right.y, right.z)) > 20.0 and 12.5 or 7.5
 end
 
 local function SecondsToClock(seconds)
@@ -579,7 +581,7 @@ RegisterNetEvent('qb-lapraces:client:WaitingDistanceCheck', function()
             local pos = GetEntityCoords(cache.ped)
             if CurrentRaceData.Checkpoints[1] then
                 local cpcoords = CurrentRaceData.Checkpoints[1].coords
-                local dist = #(pos - cpcoords)
+                local dist = #(pos - vec3(cpcoords.x, cpcoords.y, cpcoords.z))
                 if dist > 115.0 then
                     if ToFarCountdown ~= 0 then
                         ToFarCountdown -= 1
