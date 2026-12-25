@@ -1,6 +1,7 @@
 local Countdown = 10
 local ToFarCountdown = 10
 local LastDistanceCheck = 0
+local LastDelete = 0
 local FinishedUITimeout = false
 
 local RaceData = {
@@ -158,7 +159,7 @@ end
 
 local function DeleteCheckpoint()
     local NewCheckpoints = {}
-    if RaceData.ClosestCheckpoint ~= 0 then
+    if RaceData.ClosestCheckpoint ~= 0 and GetGameTimer() - LastDelete > 1000 then
         local curCheckpoint = CreatorData.Checkpoints[RaceData.ClosestCheckpoint]
         if curCheckpoint then
             if curCheckpoint.blip then
@@ -173,6 +174,8 @@ local function DeleteCheckpoint()
                 end
             end
             CreatorData.Checkpoints = NewCheckpoints
+            RaceData.ClosestCheckpoint = 0
+            LastDelete = GetGameTimer()
         else
             exports.qbx_core:Notify(locale('error.toofast'), 'error')
         end
