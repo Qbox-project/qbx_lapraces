@@ -238,7 +238,14 @@ RegisterNetEvent('qb-lapraces:server:FinishPlayer', function(RaceId)
     end
 
     availableRace.RaceData = race
-    TriggerClientEvent('qb-lapraces:client:PlayerFinishs', -1, RaceId, PlayersFinished, Player)
+    TriggerClientEvent('qb-lapraces:client:PlayerFinishs', -1, RaceId, PlayersFinished, {
+        PlayerData = {
+            charinfo = {
+                firstname = Player.PlayerData.charinfo.firstname,
+                lastname = Player.PlayerData.charinfo.lastname
+            }
+        }
+    })
     if PlayersFinished == AmountOfRacers then
         if NotFinished[RaceId] and table.type(NotFinished[RaceId]) ~= 'empty' then
             for _, v in pairs(NotFinished[RaceId]) do
