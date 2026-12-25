@@ -25,43 +25,29 @@ local CurrentRaceData = {
     Lap = 0,
 }
 
+local function DeletePiles(checkpoint)
+    for _, side in ipairs({'left', 'right'}) do
+        local pile = checkpoint['pile' .. side]
+        if pile then
+            local coords = checkpoint.offset[side]
+            DeleteObject(pile)
+            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
+            checkpoint['pile' .. side] = nil
+        end
+    end
+end
+
 -- Handlers
 
 AddEventHandler('onResourceStop', function(resource)
     if resource ~= GetCurrentResourceName() then return end
 
     for _, v in pairs(CreatorData.Checkpoints) do
-        if v.pileleft then
-            local coords = v.offset.right
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileright = nil
-        end
-        if v.pileright then
-            local coords = v.offset.right
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileright = nil
-        end
+        DeletePiles(v)
     end
 
     for _, v in pairs(CurrentRaceData.Checkpoints) do
-        if v.pileleft then
-            local coords = v.offset.right
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileright = nil
-        end
-        if v.pileright then
-            local coords = v.offset.right
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileright = nil
-        end
+        DeletePiles(v)
     end
 end)
 
@@ -100,8 +86,8 @@ local function SetupPiles()
             ClearAreaOfObjects(v.offset.right.x, v.offset.right.y, v.offset.right.z, 50.0, 0)
             v.pileright = CreateObject(`prop_offroad_tyres02`, v.offset.right.x, v.offset.right.y, v.offset.right.z, false, false, false)
             PlaceObjectOnGroundProperly(v.pileright)
-            FreezeEntityPosition(v.pileleft, true)
-            SetEntityAsMissionEntity(v.pileleft, true, true)
+            FreezeEntityPosition(v.pileright, true)
+            SetEntityAsMissionEntity(v.pileright, true, true)
         end
     end
 end
@@ -165,20 +151,7 @@ local function DeleteCheckpoint()
                 RemoveBlip(curCheckpoint.blip)
                 curCheckpoint.blip = nil
             end
-            if curCheckpoint.pileleft then
-                local coords = curCheckpoint.offset.left
-                local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-                DeleteObject(Obj)
-                ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-                curCheckpoint.pileleft = nil
-            end
-            if curCheckpoint.pileright then
-                local coords = curCheckpoint.offset.right
-                local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-                DeleteObject(Obj)
-                ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-                curCheckpoint.pileright = nil
-            end
+            DeletePiles(curCheckpoint)
 
             for id, data in pairs(CreatorData.Checkpoints) do
                 if id ~= RaceData.ClosestCheckpoint then
@@ -216,20 +189,7 @@ local function SaveRace()
             v.blip = nil
         end
 
-        if v.pileleft then
-            local coords = v.offset.left
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileleft = nil
-        end
-        if v.pileright then
-            local coords = v.offset.right
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileright = nil
-        end
+        DeletePiles(v)
     end
 
     RaceData.InCreator = false
@@ -324,21 +284,7 @@ local function CreatorLoop()
                     end
 
                     for _, v in pairs(CreatorData.Checkpoints) do
-                        if v.pileleft then
-                            local coords = v.offset.left
-                            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 8.0, `prop_offroad_tyres02`, false, false, false)
-                            DeleteObject(Obj)
-                            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-                            v.pileleft = nil
-                        end
-
-                        if v.pileright then
-                            local coords = v.offset.right
-                            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 8.0, `prop_offroad_tyres02`, false, false, false)
-                            DeleteObject(Obj)
-                            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-                            v.pileright = nil
-                        end
+                        DeletePiles(v)
                     end
 
                     RaceData.InCreator = false
@@ -503,20 +449,7 @@ local function FinishRace()
             RemoveBlip(v.blip)
             v.blip = nil
         end
-        if v.pileleft then
-            local coords = v.offset.left
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileleft = nil
-        end
-        if v.pileright then
-            local coords = v.offset.right
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileright = nil
-        end
+        DeletePiles(v)
     end
     CurrentRaceData.RaceName = nil
     CurrentRaceData.Checkpoints = {}
@@ -585,20 +518,7 @@ RegisterNetEvent('qb-lapraces:client:LeaveRace', function()
             RemoveBlip(v.blip)
             v.blip = nil
         end
-        if v.pileleft then
-            local coords = v.offset.left
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileleft = nil
-        end
-        if v.pileright then
-            local coords = v.offset.right
-            local Obj = GetClosestObjectOfType(coords.x, coords.y, coords.z, 5.0, `prop_offroad_tyres02`, false, false, false)
-            DeleteObject(Obj)
-            ClearAreaOfObjects(coords.x, coords.y, coords.z, 50.0, 0)
-            v.pileright = nil
-        end
+        DeletePiles(v)
     end
     CurrentRaceData.RaceName = nil
     CurrentRaceData.Checkpoints = {}
