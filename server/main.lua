@@ -698,8 +698,8 @@ end)
 
 lib.callback.register('qb-lapraces:server:IsAuthorizedToCreateRaces', function(source, TrackName)
     local player = exports.qbx_core:GetPlayer(source)
-    if not player or type(TrackName) ~= 'string' then return false, false end
-    return IsWhitelisted(player.PlayerData.citizenid), IsNameAvailable(TrackName, source)
+    if not player then return false, false end
+    return IsWhitelisted(player.PlayerData.citizenid), type(TrackName) == 'string' and IsNameAvailable(TrackName, source)
 end)
 
 lib.callback.register('qb-lapraces:server:CanRaceSetup', function(_, cb)
