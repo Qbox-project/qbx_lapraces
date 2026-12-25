@@ -24,7 +24,6 @@ files {
     'html/*.html',
     'html/*.css',
     'html/*.js',
-    'html/img/*',
     'locales/*.json'
 }
 
