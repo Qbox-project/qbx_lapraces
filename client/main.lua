@@ -577,7 +577,7 @@ end)
 RegisterNetEvent('qb-lapraces:client:WaitingDistanceCheck', function()
     Wait(1000)
     CreateThread(function()
-        while not CurrentRaceData.Started do
+        while RaceData.InRace and not CurrentRaceData.Started do
             local pos = GetEntityCoords(cache.ped)
             if CurrentRaceData.Checkpoints[1] then
                 local cpcoords = CurrentRaceData.Checkpoints[1].coords
