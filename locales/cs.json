@@ -46,8 +46,8 @@
       "position": "Pozice: %s / %s"
     },
     "phonenotif": {
-      "wonWR": "Vyhrál(a) jsi WR z %s odpojeno s časem: %s!",
-      "wonWR2": "Vyhrál(a) jsi WR z %s položeno s časem: %s!",
+      "wonWR": "Překonal(a) jsi WR trati %s s časem: %s!",
+      "wonWR2": "Zajel(a) jsi první WR trati %s s časem: %s!",
       "joinedrace": "%s. %s se připojil(a) do závodu!",
       "LeaveRace": "%s. %s se odhlásil(a) ze závodu!"
     },

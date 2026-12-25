@@ -46,8 +46,8 @@
         "position": "Position : %s / %s"
     },
     "phonenotif": {
-        "wonWR": "Vous avez établi le Record du monde de %s avec un temps de: %s!",
-        "wonWR2": "Vous avez battu le Record du monde de %s avec un temps de: %s!",
+        "wonWR": "Vous avez battu le Record du monde de %s avec un temps de: %s!",
+        "wonWR2": "Vous avez établi le premier Record du monde de %s avec un temps de: %s!",
         "joinedrace": "%s. %s à rejoint la course!",
         "LeaveRace": "%s. %s à quitté la course!"
     },

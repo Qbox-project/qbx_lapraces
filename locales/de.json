@@ -46,8 +46,8 @@
         "position": "Position: %s / %s"
     },
     "phonenotif": {
-        "wonWR": "Du hast den WR von %s mit einer Zeit von %s gewonnen!",
-        "wonWR2": "Du hast den WR von %s mit einer Zeit von %s geschlagen!",
+        "wonWR": "Du hast den WR von %s mit einer Zeit von %s gebrochen!",
+        "wonWR2": "Du hast den ersten WR von %s mit einer Zeit von %s aufgestellt!",
         "joinedrace": "%s. %s ist dem Rennen beigetreten!",
         "LeaveRace": "%s. %s hat das Rennen verlassen!"
     },

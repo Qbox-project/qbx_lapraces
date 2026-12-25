@@ -46,9 +46,9 @@
         "position": "Position: %s / %s"
     },
     "phonenotif": {
-        "wonWR": "You have won the WR from %s disconnected with a time of: %s!",
-        "wonWR2": "You have won the WR from %s put down with a time of: %s!",
-        "joinedrace": "%s. %s the race has been joined!",
+        "wonWR": "You have broken the WR of %s with a time of: %s!",
+        "wonWR2": "You have set the first WR of %s with a time of: %s!",
+        "joinedrace": "%s. %s has joined the race!",
         "LeaveRace": "%s. %s has left the race!"
     },
     "commands": {
