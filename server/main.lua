@@ -175,6 +175,17 @@ local function UpdatePositions(race)
     end
 end
 
+---@param race table
+---@param eventName string
+---@param ... any
+local function TriggerRacers(race, eventName, ...)
+    local sources = {}
+    for _, racer in pairs(race.Racers) do
+        sources[#sources + 1] = racer.Source
+    end
+    lib.triggerClientEvent(eventName, sources, ...)
+end
+
 -- Events
 
 RegisterNetEvent('qb-lapraces:server:FinishPlayer', function(RaceId)
@@ -238,7 +249,7 @@ RegisterNetEvent('qb-lapraces:server:FinishPlayer', function(RaceId)
     end
 
     availableRace.RaceData = race
-    TriggerClientEvent('qb-lapraces:client:PlayerFinishs', -1, RaceId, PlayersFinished, {
+    TriggerRacers(race, 'qb-lapraces:client:PlayerFinishs', RaceId, PlayersFinished, {
         PlayerData = {
             charinfo = {
                 firstname = Player.PlayerData.charinfo.firstname,
@@ -553,7 +564,7 @@ RegisterNetEvent('qb-lapraces:server:UpdateRacerData', function(RaceId, Checkpoi
     if Finished then racer.FinishedAt = now end
 
     UpdatePositions(race)
-    TriggerClientEvent('qb-lapraces:client:UpdateRaceRacerData', -1, RaceId, race)
+    TriggerRacers(race, 'qb-lapraces:client:UpdateRaceRacerData', RaceId, race)
 end)
 
 RegisterNetEvent('qb-lapraces:server:StartRace', function(RaceId)
