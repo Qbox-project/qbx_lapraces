@@ -431,6 +431,7 @@ RegisterNetEvent('qb-lapraces:server:SetupRace', function(RaceId, Laps)
         if not Races[RaceId].Waiting then
             if not Races[RaceId].Started then
                 Races[RaceId].Waiting = true
+                NotFinished[RaceId] = nil
                 local availableRace = {
                     RaceData = Races[RaceId],
                     Laps = Laps,
