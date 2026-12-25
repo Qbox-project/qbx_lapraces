@@ -92,9 +92,17 @@ local function IsWhitelisted(citizenId)
     return perms.admin or perms.god or false
 end
 
-local function IsNameAvailable(raceName)
+---@param raceName string
+---@param src number
+---@return boolean
+local function IsNameAvailable(raceName, src)
     for RaceId in pairs(Races) do
         if Races[RaceId].RaceName == raceName then
+            return false
+        end
+    end
+    for editor, editorRaceName in pairs(RaceEditors) do
+        if editor ~= src and editorRaceName == raceName then
             return false
         end
     end
@@ -288,7 +296,7 @@ RegisterNetEvent('qb-lapraces:server:CreateLapRace', function(RaceName)
     if not Config.RaceSetupAllowed then return end
 
     if Player and IsWhitelisted(Player.PlayerData.citizenid) then
-        if IsNameAvailable(RaceName) then
+        if IsNameAvailable(RaceName, src) then
             RaceEditors[src] = RaceName
             TriggerClientEvent('qb-lapraces:client:StartRaceEditor', source, RaceName)
         else
@@ -624,7 +632,7 @@ local function SaveRace(src, RaceData)
     local RaceName = RaceEditors[src]
     if not Player or not RaceName or not IsWhitelisted(Player.PlayerData.citizenid)
         or type(RaceData) ~= 'table' or RaceData.RaceName ~= RaceName
-        or not IsNameAvailable(RaceName) then return false end
+        or not IsNameAvailable(RaceName, src) then return false end
 
     local Checkpoints, RaceDistance = validateCheckpoints(RaceData.Checkpoints)
     if not Checkpoints then return false end
@@ -652,6 +660,10 @@ end
 
 RegisterNetEvent('qb-lapraces:server:SaveRace', function(RaceData)
     SaveRace(source, RaceData)
+end)
+
+RegisterNetEvent('qb-lapraces:server:CancelRaceEditor', function()
+    RaceEditors[source] = nil
 end)
 
 -- Callbacks
@@ -682,7 +694,7 @@ end)
 lib.callback.register('qb-lapraces:server:IsAuthorizedToCreateRaces', function(source, TrackName)
     local player = exports.qbx_core:GetPlayer(source)
     if not player or type(TrackName) ~= 'string' then return false, false end
-    return IsWhitelisted(player.PlayerData.citizenid), IsNameAvailable(TrackName)
+    return IsWhitelisted(player.PlayerData.citizenid), IsNameAvailable(TrackName, source)
 end)
 
 lib.callback.register('qb-lapraces:server:CanRaceSetup', function(_, cb)

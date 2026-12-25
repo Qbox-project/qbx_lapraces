@@ -308,6 +308,7 @@ local function CreatorLoop()
                     RaceData.InCreator = false
                     CreatorData.RaceName = nil
                     CreatorData.Checkpoints = {}
+                    TriggerServerEvent('qb-lapraces:server:CancelRaceEditor')
                     exports.qbx_core:Notify(locale('error.editorcancelled'), 'error')
                     CreatorData.ConfirmDelete = false
                 end
