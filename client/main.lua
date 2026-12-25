@@ -1,5 +1,6 @@
 local Countdown = 10
 local ToFarCountdown = 10
+local LastDistanceCheck = 0
 local FinishedUITimeout = false
 
 local RaceData = {
@@ -590,10 +591,12 @@ RegisterNetEvent('qb-lapraces:client:PlayerFinishs', function(RaceId, Place, Fin
 end)
 
 RegisterNetEvent('qb-lapraces:client:WaitingDistanceCheck', function()
+    LastDistanceCheck += 1
+    local distanceCheck = LastDistanceCheck
     Wait(1000)
     CreateThread(function()
         -- the countdown freezes the car, so nobody could drive back from here on
-        while RaceData.InRace and not CurrentRaceData.Started and Countdown == 10 do
+        while distanceCheck == LastDistanceCheck and RaceData.InRace and not CurrentRaceData.Started and Countdown == 10 do
             local pos = GetEntityCoords(cache.ped)
             if CurrentRaceData.Checkpoints[1] then
                 local cpcoords = CurrentRaceData.Checkpoints[1].coords
