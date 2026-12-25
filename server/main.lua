@@ -350,17 +350,8 @@ local function LeaveRace(Player)
             StillDriving += 1
         end
     end
-    if NotFinished[RaceId] then
-        NotFinished[RaceId][#NotFinished[RaceId] + 1] = {
-            TotalTime = locale('general.DNF'),
-            BestLap = locale('general.DNF'),
-            Holder = {
-                Player.PlayerData.charinfo.firstname,
-                Player.PlayerData.charinfo.lastname
-            }
-        }
-    else
-        NotFinished[RaceId] = {}
+    if Races[RaceId].Started and not Races[RaceId].Racers[Player.PlayerData.citizenid].ResultRecorded then
+        NotFinished[RaceId] = NotFinished[RaceId] or {}
         NotFinished[RaceId][#NotFinished[RaceId] + 1] = {
             TotalTime = locale('general.DNF'),
             BestLap = locale('general.DNF'),
@@ -390,7 +381,7 @@ local function LeaveRace(Player)
                 end
             end
         end
-        Races[RaceId].LastLeaderboard = LastRaces[RaceId]
+        Races[RaceId].LastLeaderboard = LastRaces[RaceId] or {}
         Races[RaceId].Racers = {}
         Races[RaceId].Started = false
         Races[RaceId].Waiting = false
