@@ -2,7 +2,7 @@
     "error": {
       "toofast": "Não pode ir demasiado rápido",
       "nocheckpoints": "Ainda não colocou nenhum ponto de controlo...",
-      "atleast10checkp": "Tem de ter pelo menos 10 pontos de controlo",
+      "atleast10checkp": "Tem de ter pelo menos 2 pontos de controlo",
       "higherthan15": "Não pode ir além de 15",
       "lowerthan2": "Não pode ir abaixo de 2",
       "mustbeinveh": "Tem de estar num veículo",

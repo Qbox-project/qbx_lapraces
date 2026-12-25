@@ -2,7 +2,7 @@
     "error": {
         "toofast": "速度が速すぎます",
         "nocheckpoints": "チェックポイントをまだ配置していません。",
-        "atleast10checkp": "チェックポイントが最低10個必要です",
+        "atleast10checkp": "チェックポイントが最低2個必要です",
         "higherthan15": "15より高く設定することはできません",
         "lowerthan2": "2より低く設定することはできません",
         "mustbeinveh": "車両に乗っている必要があります",

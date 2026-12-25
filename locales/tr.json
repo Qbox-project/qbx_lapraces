@@ -2,7 +2,7 @@
   "error": {
     "toofast": "Çok hızlı gidemessin",
     "nocheckpoints": "Henüz hiç kontrol noktası yerleştirmedin..",
-    "atleast10checkp": "En az 10 kontrol noktası olmalı",
+    "atleast10checkp": "En az 2 kontrol noktası olmalı",
     "higherthan15": "15'ten yüksek olamazsın",
     "lowerthan2": "2'den düşük olamazsın",
     "mustbeinveh": "Bir araçta olmalısın",
