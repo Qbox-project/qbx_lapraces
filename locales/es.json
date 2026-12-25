@@ -33,7 +33,7 @@
         "cancreate": "¡Se pueden crear carreras de nuevo!"
     },
     "primary": {
-        "LeaveRace": "¡Has completado la carrera!",
+        "LeaveRace": "Ya no estás en la carrera.",
         "startinten": "La carrera comenzará en 10 segundos"
     },
     "general": {

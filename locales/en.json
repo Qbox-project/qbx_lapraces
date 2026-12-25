@@ -33,7 +33,7 @@
         "cancreate": "Races can be created again!"
     },
     "primary": {
-        "LeaveRace": "You have completed the race!",
+        "LeaveRace": "You are no longer in the race.",
         "startinten": "The race will start in 10 seconds"
     },
     "general": {
@@ -49,7 +49,7 @@
         "wonWR": "You have won the WR from %s disconnected with a time of: %s!",
         "wonWR2": "You have won the WR from %s put down with a time of: %s!",
         "joinedrace": "%s. %s the race has been joined!",
-        "LeaveRace": "%s. %s the race has been delivered!"
+        "LeaveRace": "%s. %s has left the race!"
     },
     "commands": {
         "cancelrace": "Cancel ongoing race..",

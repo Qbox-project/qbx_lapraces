@@ -33,7 +33,7 @@
         "cancreate": "レースを再び作成できます！"
     },
     "primary": {
-        "LeaveRace": "レースを完走しました！",
+        "LeaveRace": "もうレースに参加していません。",
         "startinten": "レースは10秒後に開始します"
     },
     "general": {
@@ -49,7 +49,7 @@
         "wonWR": "%s が切断され、タイム %s でWRを獲得しました！",
         "wonWR2": "%s がタイム %s でWRを獲得しました！",
         "joinedrace": "%s. %s レースに参加しました！",
-        "LeaveRace": "%s. %s レースを完走しました！"
+        "LeaveRace": "%s. %s がレースから離脱しました！"
     },
     "commands": {
         "cancelrace": "進行中のレースをキャンセル",
