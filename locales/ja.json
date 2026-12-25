@@ -46,9 +46,9 @@
         "position": "順位：%s / %s"
     },
     "phonenotif": {
-        "wonWR": "%s が切断され、タイム %s でWRを獲得しました！",
-        "wonWR2": "%s がタイム %s でWRを獲得しました！",
-        "joinedrace": "%s. %s レースに参加しました！",
+        "wonWR": "%s のWRをタイム %s で更新しました！",
+        "wonWR2": "%s の最初のWRをタイム %s で記録しました！",
+        "joinedrace": "%s. %s がレースに参加しました！",
         "LeaveRace": "%s. %s がレースから離脱しました！"
     },
     "commands": {

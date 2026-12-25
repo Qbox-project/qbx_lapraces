@@ -47,7 +47,7 @@
     },
     "phonenotif": {
         "wonWR": "Pobito rekord świata %s z czasem: %s!",
-        "wonWR2": "Pobito rekord świata %s ustanawiając czas: %s!",
+        "wonWR2": "Ustanowiono pierwszy rekord świata %s z czasem: %s!",
         "joinedrace": "%s. %s dołączył do wyścigu!",
         "LeaveRace": "%s. %s opuścił wyścig!"
     },

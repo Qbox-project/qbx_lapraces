@@ -46,10 +46,10 @@
         "position": "Posición: %s / %s"
     },
     "phonenotif": {
-        "wonWR": "¡Has batido el WR de %s desconectado con un tiempo de: %s!",
-        "wonWR2": "¡Has batido el WR de %s registrado con un tiempo de: %s!",
-        "joinedrace": "%s. ¡%s se ha unido a la carrera!",
-        "LeaveRace": "%s. ¡%s ha abandonado la carrera!"
+        "wonWR": "¡Has batido el WR de %s con un tiempo de: %s!",
+        "wonWR2": "¡Has establecido el primer WR de %s con un tiempo de: %s!",
+        "joinedrace": "¡%s. %s se ha unido a la carrera!",
+        "LeaveRace": "¡%s. %s ha abandonado la carrera!"
     },
     "commands": {
         "cancelrace": "Cancelar carrera en curso..",
