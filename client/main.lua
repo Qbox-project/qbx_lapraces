@@ -293,6 +293,7 @@ local function CreatorLoop()
                 if not CreatorData.ConfirmDelete then
                     CreatorData.ConfirmDelete = true
                     exports.qbx_core:Notify(locale('error.pressagain'), 'error', 5000)
+                    SetTimeout(5000, function() CreatorData.ConfirmDelete = false end)
                 else
                     for _, checkpointData in pairs(CreatorData.Checkpoints) do
                         if checkpointData.blip then
