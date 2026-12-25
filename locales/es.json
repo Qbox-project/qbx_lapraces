@@ -2,7 +2,7 @@
     "error": {
         "toofast": "No puedes ir tan rápido",
         "nocheckpoints": "Aún no has colocado ningún checkpoint..",
-        "atleast10checkp": "Debes tener al menos 10 checkpoints",
+        "atleast10checkp": "Debes tener al menos 2 checkpoints",
         "higherthan15": "No puedes superar 15",
         "lowerthan2": "No puedes bajar de 2",
         "mustbeinveh": "Debes estar en un vehículo",

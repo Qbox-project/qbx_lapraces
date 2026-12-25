@@ -2,7 +2,7 @@
     "error": {
       "toofast": "Nemůžeš jet příliš rychle",
       "nocheckpoints": "Zatím jsi neumístil(a) žádné kontrolní body..",
-      "atleast10checkp": "Musíš mít alespoň 10 kontrolních bodů",
+      "atleast10checkp": "Musíš mít alespoň 2 kontrolní body",
       "higherthan15": "Nemůžeš jít výše než 15",
       "lowerthan2": "Nemůžeš jít níže než 2",
       "mustbeinveh": "Musíš být v vozidle",
