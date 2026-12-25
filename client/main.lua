@@ -121,7 +121,7 @@ local function PylonsLoop()
         while RaceData.InCreator do
             if cache.vehicle then
                 local left = GetOffsetFromEntityInWorldCoords(cache.vehicle, -CreatorData.TireDistance, 0.0, 0.0)
-                local right = GetOffsetFromEntityInWorldCoords(cache.vehicle, -CreatorData.TireDistance, 0.0, 0.0)
+                local right = GetOffsetFromEntityInWorldCoords(cache.vehicle, CreatorData.TireDistance, 0.0, 0.0)
                 qbx.drawText3d({text = locale('general.CheckL'), coords = vec3(left.x, left.y, left.z)})
                 qbx.drawText3d({text = locale('general.CheckR'), coords = vec3(right.x, right.y, right.z)})
             end
