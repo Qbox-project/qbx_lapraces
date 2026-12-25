@@ -295,6 +295,11 @@ RegisterNetEvent('qb-lapraces:server:CreateLapRace', function(RaceName)
     if #RaceName < 3 or #RaceName > MAX_RACE_NAME_LENGTH or RaceName:find('%c') then return end
     if not Config.RaceSetupAllowed then return end
 
+    if RaceEditors[src] then
+        exports.qbx_core:Notify(src, locale('error.alreadymaking'), 'error')
+        return
+    end
+
     if Player and IsWhitelisted(Player.PlayerData.citizenid) then
         if IsNameAvailable(RaceName, src) then
             RaceEditors[src] = RaceName
