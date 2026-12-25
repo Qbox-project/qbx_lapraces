@@ -89,7 +89,7 @@ local function IsWhitelisted(citizenId)
     if not player then return false end
 
     local perms = exports.qbx_core:GetPermission(player.PlayerData.source)
-    return perms == "admin" or perms == "god"
+    return perms.admin or perms.god or false
 end
 
 local function IsNameAvailable(raceName)
