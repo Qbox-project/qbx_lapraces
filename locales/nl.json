@@ -33,7 +33,7 @@
         "cancreate": "Er kunnen weer races worden gemaakt!"
     },
     "primary": {
-        "LeaveRace": "Je hebt de race voltooid!",
+        "LeaveRace": "Je doet niet meer mee aan de race.",
         "startinten": "De race begint over 10 seconden"
     },
     "general": {
@@ -49,7 +49,7 @@
         "wonWR": "Je hebt de WR van%sgewonnen met een tijd van:%s!",
         "wonWR2": "Je hebt de WR van%sgewonnen met een tijd van:%s!",
         "joinedrace": "%s. %s doet mee aan de race!",
-        "LeaveRace": "%s.%sde race is afgeleverd!"
+        "LeaveRace": "%s. %s heeft de race verlaten!"
     },
     "commands": {
         "cancelrace": "Annuleer lopende race..",

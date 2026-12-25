@@ -33,7 +33,7 @@
         "cancreate": "Corridas podem ser criadas novamente!"
     },
     "primary": {
-        "LeaveRace": "Você completou a corrida!",
+        "LeaveRace": "Você não está mais na corrida.",
         "startinten": "A corrida começará em 10 segundos"
     },
     "general": {

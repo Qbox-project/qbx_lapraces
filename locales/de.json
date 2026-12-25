@@ -33,7 +33,7 @@
         "cancreate": "Rennen können wieder erstellt werden!"
     },
     "primary": {
-        "LeaveRace": "Du hast das Rennen abgeschlossen!",
+        "LeaveRace": "Du bist nicht mehr im Rennen.",
         "startinten": "Das Rennen beginnt in 10 Sekunden"
     },
     "general": {

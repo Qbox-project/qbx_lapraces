@@ -33,7 +33,7 @@
     "cancreate": "Yarışlar yeniden oluşturulabilir!"
   },
   "primary": {
-    "LeaveRace": "Yarışı tamamladın!",
+    "LeaveRace": "Artık yarışta değilsin.",
     "startinten": "Yarış 10 saniye içinde başlayacak"
   },
   "general": {

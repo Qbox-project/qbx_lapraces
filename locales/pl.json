@@ -33,7 +33,7 @@
         "cancreate": "Można ponownie tworzyć wyścigi!"
     },
     "primary": {
-        "LeaveRace": "Ukończono wyścig!",
+        "LeaveRace": "Nie jesteś już w wyścigu.",
         "startinten": "Wyścig rozpocznie się za 10 sekund"
     },
     "general": {

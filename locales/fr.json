@@ -33,7 +33,7 @@
         "cancreate": "Vous pouvez maintenant créer des courses!"
     },
     "primary": {
-        "LeaveRace": "Vous avez fini la course!",
+        "LeaveRace": "Vous n'êtes plus dans la course.",
         "startinten": "La course commencera dans 10 secondes.."
     },
     "general": {

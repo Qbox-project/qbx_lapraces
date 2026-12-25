@@ -33,7 +33,7 @@
       "cancreate": "Závody mohou být znovu vytvořeny!"
     },
     "primary": {
-      "LeaveRace": "Dokončil(a) jsi závod!",
+      "LeaveRace": "Už nejsi v závodě.",
       "startinten": "Závod začne za 10 sekund"
     },
     "general": {
