@@ -22,7 +22,8 @@
         "racenotopen": "Course fermée: %s",
         "notcreator": "Vous n'êtes pas le créateur de la course..",
         "notstarted": "Cette course n'a pas encore commencée.",
-        "nomoreraces": "No more races can be created!"
+        "nomoreraces": "No more races can be created!",
+        "notsaved": "La course n'a pas été sauvegardée. Elle peut avoir au maximum 200 checkpoints et son nom doit être encore libre."
     },
     "success": {
         "savedrace": "Course: %s à été sauvegardée!",

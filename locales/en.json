@@ -22,7 +22,8 @@
         "racenotopen": "Race not open: %s",
         "notcreator": "You are not the creator of the race..",
         "notstarted": "This race has not started yet.",
-        "nomoreraces": "No more races can be created!"
+        "nomoreraces": "No more races can be created!",
+        "notsaved": "The race was not saved. It can have at most 200 checkpoints and its name must still be free."
     },
     "success": {
         "savedrace": "Race: %s is saved!",

@@ -22,7 +22,8 @@
     "racenotopen": "Yarış açık değil: %s",
     "notcreator": "Yarışın yaratıcısı değilsin..",
     "notstarted": "Bu yarış henüz başlamadı.",
-    "nomoreraces": "Artık yarış oluşturulamaz!"
+    "nomoreraces": "Artık yarış oluşturulamaz!",
+    "notsaved": "Yarış kaydedilmedi. En fazla 200 kontrol noktası olabilir ve ismi hâlâ boşta olmalı."
   },
   "success": {
     "savedrace": "Yarış: %s kaydedildi!",

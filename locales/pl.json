@@ -22,7 +22,8 @@
         "racenotopen": "Wyścig nie jest otwarty: %s",
         "notcreator": "Nie jesteś twórcą tego wyścigu..",
         "notstarted": "Ten wyścig jeszcze się nie rozpoczął.",
-        "nomoreraces": "Osiągnięto limit tworzenia wyścigów!"
+        "nomoreraces": "Osiągnięto limit tworzenia wyścigów!",
+        "notsaved": "Wyścig nie został zapisany. Może mieć najwyżej 200 checkpointów, a jego nazwa musi być nadal wolna."
     },
     "success": {
         "savedrace": "Wyścig: %s został zapisany!",

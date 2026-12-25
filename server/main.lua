@@ -616,16 +616,18 @@ RegisterNetEvent('qb-lapraces:server:StartRace', function(RaceId)
     end
 end)
 
-RegisterNetEvent('qb-lapraces:server:SaveRace', function(RaceData)
-    local src = source
+---@param src number
+---@param RaceData any
+---@return boolean saved
+local function SaveRace(src, RaceData)
     local Player = exports.qbx_core:GetPlayer(src)
     local RaceName = RaceEditors[src]
     if not Player or not RaceName or not IsWhitelisted(Player.PlayerData.citizenid)
         or type(RaceData) ~= 'table' or RaceData.RaceName ~= RaceName
-        or not IsNameAvailable(RaceName) then return end
+        or not IsNameAvailable(RaceName) then return false end
 
     local Checkpoints, RaceDistance = validateCheckpoints(RaceData.Checkpoints)
-    if not Checkpoints then return end
+    if not Checkpoints then return false end
 
     local RaceId = GenerateRaceId()
     Races[RaceId] = {
@@ -645,9 +647,16 @@ RegisterNetEvent('qb-lapraces:server:SaveRace', function(RaceData)
         'INSERT INTO lapraces (name, checkpoints, creator, distance, raceid) VALUES (?, ?, ?, ?, ?)',
         {RaceName, json.encode(Checkpoints), Player.PlayerData.citizenid, math.ceil(RaceDistance), RaceId}
     )
+    return true
+end
+
+RegisterNetEvent('qb-lapraces:server:SaveRace', function(RaceData)
+    SaveRace(source, RaceData)
 end)
 
 -- Callbacks
+
+lib.callback.register('qb-lapraces:server:SaveRace', SaveRace)
 
 lib.callback.register('qb-lapraces:server:GetRacingLeaderboards', function()
     return Races

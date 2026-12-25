@@ -22,7 +22,8 @@
         "racenotopen": "Race niet geopend:%s",
         "notcreator": "Jij bent niet de maker van deze race...",
         "notstarted": "Deze race is nog niet begonnen.",
-        "nomoreraces": "Er kunnen geen races meer worden gemaakt!"
+        "nomoreraces": "Er kunnen geen races meer worden gemaakt!",
+        "notsaved": "De race is niet opgeslagen. Er mogen maximaal 200 controlepunten zijn en de naam moet nog vrij zijn."
     },
     "success": {
         "savedrace": "Race:%sis opgeslagen!",
