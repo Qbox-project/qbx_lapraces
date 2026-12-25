@@ -592,7 +592,8 @@ end)
 RegisterNetEvent('qb-lapraces:client:WaitingDistanceCheck', function()
     Wait(1000)
     CreateThread(function()
-        while RaceData.InRace and not CurrentRaceData.Started do
+        -- the countdown freezes the car, so nobody could drive back from here on
+        while RaceData.InRace and not CurrentRaceData.Started and Countdown == 10 do
             local pos = GetEntityCoords(cache.ped)
             if CurrentRaceData.Checkpoints[1] then
                 local cpcoords = CurrentRaceData.Checkpoints[1].coords
