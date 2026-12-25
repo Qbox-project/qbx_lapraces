@@ -431,16 +431,17 @@ RegisterNetEvent('qb-lapraces:server:SetupRace', function(RaceId, Laps)
         if not Races[RaceId].Waiting then
             if not Races[RaceId].Started then
                 Races[RaceId].Waiting = true
-                AvailableRaces[#AvailableRaces + 1] = {
+                local availableRace = {
                     RaceData = Races[RaceId],
                     Laps = Laps,
                     RaceId = RaceId,
                     SetupCitizenId = Player.PlayerData.citizenid
                 }
+                AvailableRaces[#AvailableRaces + 1] = availableRace
                 TriggerClientEvent('qb-phone:client:UpdateLapraces', -1)
                 SetTimeout(5 * 60 * 1000, function()
-                    if Races[RaceId].Waiting then
-                        local AvailableKey = GetOpenedRaceKey(RaceId)
+                    local AvailableKey = GetOpenedRaceKey(RaceId)
+                    if Races[RaceId].Waiting and AvailableRaces[AvailableKey] == availableRace then
                         for cid in pairs(Races[RaceId].Racers) do
                             local RacerData = exports.qbx_core:GetPlayerByCitizenId(cid)
                             if RacerData then
