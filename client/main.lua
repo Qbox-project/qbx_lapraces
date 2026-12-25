@@ -25,6 +25,17 @@ local CurrentRaceData = {
     Lap = 0,
 }
 
+local FrozenVehicle
+
+---@param vehicle number|false|nil
+local function FreezeOnlyVehicle(vehicle)
+    if FrozenVehicle and FrozenVehicle ~= vehicle then
+        FreezeEntityPosition(FrozenVehicle, false)
+    end
+    FrozenVehicle = vehicle
+    if vehicle then FreezeEntityPosition(vehicle, true) end
+end
+
 local function DeletePiles(checkpoint)
     for _, side in ipairs({'left', 'right'}) do
         local pile = checkpoint['pile' .. side]
@@ -49,6 +60,8 @@ AddEventHandler('onResourceStop', function(resource)
     for _, v in pairs(CurrentRaceData.Checkpoints) do
         DeletePiles(v)
     end
+
+    FreezeOnlyVehicle()
 end)
 
 -- Functions
@@ -550,20 +563,19 @@ RegisterNetEvent('qb-lapraces:client:RaceCountdown', function()
                 PlaySound(-1, "slow", "SHORT_PLAYER_SWITCH_SOUND_SET", false, 0, true)
             end
             Countdown -= 1
-            FreezeEntityPosition(cache.vehicle, true)
+            FreezeOnlyVehicle(cache.vehicle)
             Wait(1000)
         end
+        FreezeOnlyVehicle()
         if CurrentRaceData.RaceName then
             local newCheckpoint = CurrentRaceData.Checkpoints[CurrentRaceData.CurrentCheckpoint + 1]
             SetNewWaypoint(newCheckpoint.coords.x, newCheckpoint.coords.y)
             exports.qbx_core:Notify(locale('success.start'), 'success', 1000)
             SetBlipScale(newCheckpoint.blip, 1.0)
-            FreezeEntityPosition(cache.vehicle, false)
             DoPilePfx()
             CurrentRaceData.Started = true
             Countdown = 10
         else
-            FreezeEntityPosition(cache.vehicle, false)
             Countdown = 10
         end
     else
