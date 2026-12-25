@@ -37,8 +37,8 @@
         "startinten": "A corrida começará em 10 segundos"
     },
     "general": {
-        "CheckL": "Checkpoint L",
-        "CheckR": "Checkpoint R",
+        "CheckL": "Checkpoint E",
+        "CheckR": "Checkpoint D",
         "DNF": "DNF",
         "unknown": "Desconhecido",
         "dothis": "faça isso",
